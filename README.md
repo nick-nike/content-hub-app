@@ -1,13 +1,10 @@
-# react-project-template
+# amt-web
 
-## Foundations
+## Docs
 
-- React 19
-- React Router
-- TailwindCSS v4
-- PNPM
-- Vite
-- Vitest
+- [Biz Requirements - Figma](https://www.figma.com/board/PDCkkavjqjRRNlnIUkBtLL/GC-Content-Hub-Biz-Requirement-Map)
+
+- [GC MarTech AMT Enhancement - Confluence Page](https://confluence.nike.com/spaces/GCENG/pages/1276583452/GC+MarTech+AMT+Enhancement)
 
 ## Usage
 
@@ -29,11 +26,9 @@ build:
 pnpm build
 ```
 
-preview after build:
+## shadcn-ui
 
-```sh
-pnpm preview
-```
+https://ui.shadcn.com/
 
 ## Tailwind Support
 
