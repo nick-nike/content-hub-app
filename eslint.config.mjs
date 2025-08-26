@@ -40,7 +40,7 @@ function findTailwindImportCss(dir) {
 const config = [
     ...base,
     {
-        ignores: ['**/*.d.ts', '**/icon-components/**/*', '**/dist/**/*', 'eslint.config.mjs', 'vite.config.mjs'],
+        ignores: ['**/*.d.ts', '**/components/ui/**/*', '**/dist/**/*', 'eslint.config.mjs', 'vite.config.mjs'],
     },
     {
         rules: {
