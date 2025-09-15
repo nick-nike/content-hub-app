@@ -1,7 +1,9 @@
+import './assets/css/global.css';
+
 import { lazy, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Outlet, Route, Routes } from 'react-router-dom';
-import './assets/css/global.css';
+
 import { AppLayout } from './components/AppLayout';
 import { config } from './config';
 

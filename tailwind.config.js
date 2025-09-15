@@ -21,7 +21,7 @@ module.exports = {
                 ...sizeTokens,
             },
             inset: {
-                18: '4.5rem',
+                ...sizeTokens,
             },
             gap: {
                 ...sizeTokens,
@@ -46,10 +46,6 @@ module.exports = {
             },
             padding: {
                 ...sizeTokens,
-            },
-            fontSize: {
-                sm: ['14px', '24px'],
-                xxs: ['10px', '20px'],
             },
         },
     },

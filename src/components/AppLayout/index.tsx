@@ -1,7 +1,9 @@
 import type { FC, PropsWithChildren } from 'react';
+
+import { cn } from '@/lib/utils';
+
 import { AppAsider } from '../AppAsider';
 import { AppFooter } from '../AppFooter';
-import { cn } from '@/lib/utils';
 
 type Props = {
     className?: string;

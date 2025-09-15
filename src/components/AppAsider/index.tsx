@@ -1,5 +1,6 @@
 import type { FC } from 'react';
 import { Link } from 'react-router-dom';
+
 import iconNike from '@/assets/images/nike-filled.svg';
 
 const AppAsider: FC = () => {
