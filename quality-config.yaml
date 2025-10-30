@@ -1,21 +1,10 @@
 qualityConfig:
     application:
         name: react-project-template
-        description: A React project template to get start with.
+        description: A modern React project template built with TypeScript, Vite, and Tailwind CSS.
         tier: 3
-        domain: GC-MarTech
-        classification: Highly confidential #classification can be Restricted Use, Highly confidential http://nisp.nike.com/dc/
-        email: Lst-GT.GC-MarTech.GCNCP.Support@nike.com
-        costcenter: 105125
-        organization: NCP
+        classification: Internal
         target_availability: 99.75
-        pager_duty: https://nikeb2c.pagerduty.com/service-directory/P4LBC00
-        snow_category: Digital
-        snow_sub_category: Communications
-        snow_service: OneNCP(GC)
-        snow_microservice: react-project-template
-        owner: Danny Zhang
-        team: Marketing Tech
     phases:
         build:
             - ESLint:

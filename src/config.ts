@@ -1,4 +1,4 @@
 export const config = {
-    ENV: process.env.ENV,
-    isDev: window.location.port.length > 3,
+    ENV: import.meta.env.MODE,
+    isDev: import.meta.env.DEV,
 };

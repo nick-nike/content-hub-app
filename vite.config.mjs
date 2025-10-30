@@ -2,15 +2,17 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
-import EnvironmentPlugin from 'vite-plugin-environment';
 
 const vendors = ['react', 'react-dom', 'react-router-dom', 'classnames', 'tailwind-merge'];
 
 export default defineConfig({
-    plugins: [react(), EnvironmentPlugin('all'), tailwindcss()],
+    plugins: [react(), tailwindcss()],
     server: {
         port: 8080,
         open: true,
+        watch: {
+            ignored: ['**/.env', '**/.env.*'],
+        },
     },
     optimizeDeps: {
         esbuildOptions: {

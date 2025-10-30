@@ -1,10 +1,6 @@
 # amt-web
 
-## Docs
-
-- [Biz Requirements - Figma](https://www.figma.com/board/PDCkkavjqjRRNlnIUkBtLL/GC-Content-Hub-Biz-Requirement-Map)
-
-- [GC MarTech AMT Enhancement - Confluence Page](https://confluence.nike.com/spaces/GCENG/pages/1276583452/GC+MarTech+AMT+Enhancement)
+React Project Template - A modern web application built with React, TypeScript, and Vite.
 
 ## Usage
 

@@ -1,12 +1,10 @@
 #!groovy
-@Library(['cicd-pipeline', 'cop-pipeline-configuration@c4c-ncp', 'cop-pipeline-step'])
-def appId = "c4c-npc-react-project-template"
+// Jenkins CI/CD Pipeline Configuration
+// Note: This configuration file needs to be adapted to your CI/CD infrastructure
+
+def appId = "react-project-template"
+
 def config = [
-    profile : [
-        teamcommon     : 'team/feeds/c4c/common.groovy',
-        domain         : 'team/feeds/c4c/common-pym.groovy',
-        stackcommon    : 'team/feeds/c4c/common-s3.groovy',
-    ],
     application: [
         name: appId,
     ],
@@ -29,41 +27,42 @@ def config = [
         DEVELOPMENT: ['^(?!main$).*$']
     ],
     localTest: [
-            image: 'artifactory.nike.com.cn:9002/cafi/nike-debian-slim-node20-foundation:latest',
+            image: 'node:20-slim',
             cmd: "npm test && npm run lint",
             archives: ['reports']
     ],
     build: [
-        image    : "artifactory.nike.com.cn:9002/cafi/nike-debian-slim-node20-foundation:latest",
+        image    : "node:20-slim",
         cmd      : "npx pnpm install && npm run build",
         artifacts        : ['dist/'],
         cache            : [
             strategy     : 'mountAsDockerVolume',
             isolation    : 'pipeline',
             dirs         : ['~/.local/share/pnpm/store'],
-            tool         : 'sbt',
+            tool         : 'pnpm',
         ]
     ],
-    qma: [ configFile: 'quality-config.yaml' ],
-    deploymentEnvironment: [
-        test: [
-            deployFlow: [
-                DEVELOPMENT    : ['S3Publish']
-            ],
-            aws: [
-                    region : "cn-northwest-1"
-            ],
-            s3 : [
-                    bucket: "c4c-ncp-react-project-temaplte",
-                    target: "",
-                    source: "dist"
-            ]
-        ]
-    ]
 ]
 
+// Configure your pipeline according to your CI/CD setup
 node {
-    config = mergeConfiguration(config)
+    stage('Checkout') {
+        checkout scm
+    }
+    
+    stage('Install') {
+        sh 'npx pnpm install'
+    }
+    
+    stage('Lint') {
+        sh 'npm run lint'
+    }
+    
+    stage('Test') {
+        sh 'npm test'
+    }
+    
+    stage('Build') {
+        sh 'npm run build'
+    }
 }
-
-s3PublishPipeline(config)

@@ -1,14 +1,14 @@
 import type { FC } from 'react';
 import { Link } from 'react-router-dom';
 
-import iconNike from '@/assets/images/nike-filled.svg';
-
 const AppAsider: FC = () => {
     return (
         <>
             <div className="absolute top-0 left-0 min-h-screen w-20 overflow-x-hidden overflow-y-auto bg-gray-200 transition-all hover:w-56">
                 <div className="flex flex-col items-center pt-4">
-                    <img src={iconNike} alt="Logo" className="mb-2 size-14" />
+                    <div className="mb-2 flex size-14 items-center justify-center rounded-lg bg-gray-700 text-2xl font-bold text-white">
+                        A
+                    </div>
                     <span className="text-sm font-semibold">My App</span>
                 </div>
                 <nav className="mt-4">
